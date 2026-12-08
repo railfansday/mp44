@@ -72,11 +72,11 @@ TOPIC_KEYWORDS = [
 
 def clean_markdown(text: str) -> str:
     """Bersihkan simbol Markdown agar tidak ikut dibaca oleh gTTS."""
-    text = re.sub(r"^#{1,6}\\s*", "", text)
-    text = re.sub(r"\\*\\*(.*?)\\*\\*", r"\\1", text)
-    text = re.sub(r"\\*(.*?)\\*", r"\\1", text)
-    text = re.sub(r"`(.*?)`", r"\\1", text)
-    text = re.sub(r"\\s+", " ", text).strip()
+    text = re.sub(r"^#{1,6}\s*", "", text)
+    text = re.sub(r"\*\*(.*?)\*\*", r"\1", text)
+    text = re.sub(r"\*(.*?)\*", r"\1", text)
+    text = re.sub(r"`(.*?)`", r"\1", text)
+    text = re.sub(r"\s+", " ", text).strip()
     return text
 
 
@@ -117,7 +117,7 @@ def split_text_chunks(text: str, max_chars: int = MAX_CHARS_SEG) -> list[str]:
     if len(text) <= max_chars:
         return [text]
 
-    sentences = re.split(r"(?<=[.!?])\\s+", text)
+    sentences = re.split(r"(?<=[.!?])\s+", text)
     chunks = []
     current = ""
 
@@ -228,7 +228,7 @@ def fit_image(path):
 
 # ========== 4. BUILD SATU SEGMEN ==========
 def build_segment(teks, query, seg_idx):
-    print(f"\\n🎬 Segmen {seg_idx}")
+    print(f"\n🎬 Segmen {seg_idx}")
     print(f"   📝 Teks : {teks[:70]}...")
     print(f"   🔍 Query: {query}")
 
@@ -263,7 +263,7 @@ def build_segment(teks, query, seg_idx):
 # ========== 5. MAIN ==========
 def main():
     segments = load_segments()
-    print(f"📋 Total segmen: {len(segments)}\\n")
+    print(f"📋 Total segmen: {len(segments)}\n")
 
     clips = []
     for i, (teks, query) in enumerate(segments, start=1):
@@ -279,13 +279,13 @@ def main():
         print("❌ Tidak ada segmen berhasil.")
         return
 
-    print(f"\\n🔗 Menggabungkan {len(clips)} segmen...")
+    print(f"\n🔗 Menggabungkan {len(clips)} segmen...")
     final = concatenate_videoclips(clips, method="compose")
     total = final.duration
     print(f"   Total durasi video: {total:.1f}s ({total/60:.1f} menit)")
 
     out_path = os.path.join(OUTPUT_DIR, "berita_final.mp4")
-    print(f"\\n💾 Menulis video ke {out_path} ...")
+    print(f"\n💾 Menulis video ke {out_path} ...")
     final.write_videofile(
         out_path,
         fps=FPS,
@@ -294,14 +294,8 @@ def main():
         preset="ultrafast",
         threads=2,
     )
-    print(f"\\n✅ Selesai: {out_path}")
+    print(f"\n✅ Selesai: {out_path}")
 
 
 if __name__ == "__main__":
     main()
-'''
-
-with open("berita_to_video_pinterest.py", "w", encoding="utf-8") as f:
-    f.write(code)
-
-print("Updated berita_to_video_pinterest.py")
