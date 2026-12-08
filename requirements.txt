@@ -1,0 +1,8 @@
+icrawler
+gTTS
+moviepy
+Pillow
+requests
+beautifulsoup4
+lxml
+deep-translator
