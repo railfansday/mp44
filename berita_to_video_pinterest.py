@@ -1,4 +1,4 @@
-code = '''import os
+import os
 import re
 from icrawler.builtin import BingImageCrawler
 from gtts import gTTS
